@@ -34,3 +34,4 @@ Registro curto de cada sessão: o que foi feito, o que foi decidido, o que ficou
 - Glossário de autores (35 verbetes, 6 eixos): https://docs.google.com/document/d/1Ir5MB8G7CiSQl8ieB2tgFUMnC_cupVNbCS2u8tkAu4g/edit
 - 29/11: Versão 3 em formato de artigo (sem avisos, 26 pendências em comentários, tabelas 3/5/6/7 e Figura 1 inseridas, Tabelas 1-2 no 3.4, Quadros 2-3 legendados, abstract em inglês, 71 referências): https://docs.google.com/document/d/151uleueXNHchvR7jH18OWqIjYBXZU0GOjn1izonllEc/edit
 - 04/12: Dowbor (2026), A rede global de controle corporativo, adicionado à biblioteca com PDF; Vitali, Glattfelder e Battiston (2011) incluído como fonte primária sugerida.
+- 04/12: Dowbor (2026) e Vitali et al. (2011) inseridos na Versão 3 (Google Docs) como sugestões, com 4 comentários: 4.2, discussão §3 e duas referências.
