@@ -36,3 +36,4 @@ Registro curto de cada sessão: o que foi feito, o que foi decidido, o que ficou
 - 04/12: Dowbor (2026), A rede global de controle corporativo, adicionado à biblioteca com PDF; Vitali, Glattfelder e Battiston (2011) incluído como fonte primária sugerida.
 - 04/12: Dowbor (2026) e Vitali et al. (2011) inseridos na Versão 3 (Google Docs) como sugestões, com 4 comentários: 4.2, discussão §3 e duas referências.
 - 04/12: versão de trabalho atual é a Versão 4.1 (https://docs.google.com/document/d/193QYufjw3eVat78-sfb6Yf5KJR7pd7977ePaup_i3xo/edit). Dowbor e Vitali inseridos nela como sugestões (5.2, discussão §3, Quadro 3, referências) com 5 comentários.
+- 13/12: método da Versão 4.1 ampliado como sugestões (4.1 a 4.4, dados da audiência, classificação das agências, análise documental com Bowen 2009, Apêndices A e B, correção 737→470 na introdução), com 8 comentários de revisão.
