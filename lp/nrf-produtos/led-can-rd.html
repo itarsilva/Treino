@@ -1,0 +1,248 @@
+<!--
+  =====================================================================
+  LEDWAVE · NRF 2027 · LANDING PAGE DE PRODUTO (NFC) · LED CAN
+  Cole este código inteiro num bloco "HTML" do RD Station Marketing.
+  Modelo para: LED Can, Totem Fix, Totem with Wheels, Rolling Floor,
+  LED Easel e E-Cube. Para outro produto, troque só o que está
+  marcado com  >>> TROCAR  nos comentários abaixo.
+  =====================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ---------------------------------------------------------------
+   CORES DA MARCA: troque só aqui.
+   Os valores abaixo vêm do logo da LedWave (degradê azul → roxo).
+   Quando tiver os códigos oficiais, substitua.
+   --------------------------------------------------------------- */
+.lwp{
+  --lw-bg:        #05060b;   /* fundo da página */
+  --lw-surface:   #10131f;   /* cards, tabela, formulário */
+  --lw-line:      #1f2438;   /* bordas finas */
+  --lw-text:      #ffffff;   /* texto principal */
+  --lw-muted:     #a3a9c2;   /* texto secundário */
+  --lw-accent:    #3d7bff;   /* cor de destaque dos botões */
+  --lw-accent-2:  #17d1fd;   /* destaque claro (links, eyebrow) */
+  --lw-glow:      #c43dff;   /* brilho do LED (detalhes) */
+  --lw-todo:      #ffcc4d;   /* marcação [TO CONFIRM] */
+  --lw-whatsapp:  #25d366;   /* verde do WhatsApp (não trocar) */
+}
+
+/* ---------- base (tudo dentro de .lwp para não brigar com o RD) ---------- */
+.lwp, .lwp *{box-sizing:border-box;margin:0;padding:0}
+.lwp{background:var(--lw-bg);color:var(--lw-text);font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.lwp-page{max-width:480px;margin:0 auto;background:var(--lw-bg)}
+.lwp a{color:inherit;text-decoration:none}
+.lwp section{padding:0 20px}
+.lwp h2{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.4px;margin-bottom:18px}
+.lwp-todo{display:inline-block;padding:1px 8px;border:1px dashed var(--lw-todo);border-radius:6px;color:var(--lw-todo);font-size:12px;font-weight:600;margin-right:6px;white-space:nowrap}
+
+/* ---------- BLOCO 1 · Topo ---------- */
+.lwp-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.lwp-bar img{height:26px;width:auto;display:block}
+.lwp-bar span{font-size:12px;font-weight:600;color:var(--lw-muted)}
+.lwp-hero{position:relative;padding:0 !important}
+.lwp-media{position:relative;width:100%;aspect-ratio:9/16;max-height:78svh;overflow:hidden;background:#000}
+.lwp-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lwp-shade{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,var(--lw-bg) 8%,rgba(5,6,11,.85) 38%,rgba(5,6,11,0));pointer-events:none}
+.lwp-hero-text{position:absolute;left:0;right:0;bottom:0;padding:0 20px 22px}
+.lwp-eyebrow{font-size:13px;font-weight:600;color:var(--lw-accent-2);margin-bottom:6px}
+.lwp-hero h1{font-size:44px;line-height:1.02;font-weight:800;letter-spacing:-1.5px;margin-bottom:10px}
+.lwp-sub{font-size:16px;line-height:1.5;color:#d9dcea;font-weight:300}
+
+/* placeholder do vídeo (apagar quando o vídeo real entrar) */
+.lwp-ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 38%,#1a1640 0%,#07070f 62%)}
+.lwp-ph-tag{position:absolute;top:14px;left:14px;font-size:11px;font-weight:600;color:var(--lw-muted);border:1px solid var(--lw-line);border-radius:999px;padding:4px 10px;background:rgba(0,0,0,.4)}
+.lwp-can{position:relative;width:46%;aspect-ratio:1/1.75;margin-top:-22%}
+.lwp-can-top,.lwp-can-bot{position:absolute;left:0;right:0;height:14%;border-radius:50%}
+.lwp-can-top{top:0;background:linear-gradient(#5b6078,#2a2e40);z-index:2;box-shadow:inset 0 -4px 0 #171a27}
+.lwp-can-bot{bottom:0;background:#0c0e17}
+.lwp-can-body{position:absolute;left:0;right:0;top:7%;bottom:7%;overflow:hidden;
+  background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,0) 30%,rgba(255,255,255,.14) 48%,rgba(0,0,0,0) 62%,rgba(0,0,0,.7)),
+             linear-gradient(160deg,#17d1fd,#3d7bff 45%,#c43dff);
+  background-size:100% 100%,100% 240%;animation:lwpScreen 6s ease-in-out infinite alternate}
+.lwp-can-body::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.45) 35%,transparent 36%);background-size:6px 6px}
+.lwp-can-shadow{position:absolute;left:8%;right:8%;bottom:-9%;height:8%;border-radius:50%;background:rgba(61,123,255,.35)}
+@keyframes lwpScreen{to{background-position:0 0,0 100%}}
+@media (prefers-reduced-motion:reduce){.lwp-can-body{animation:none}}
+
+/* ---------- BLOCO 2 · Specs ---------- */
+.lwp-specs{padding-top:30px !important;padding-bottom:36px !important}
+.lwp-table{border:1px solid var(--lw-line);border-radius:16px;overflow:hidden;background:var(--lw-surface)}
+.lwp-row{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px 16px;border-top:1px solid var(--lw-line);font-size:15px;line-height:1.45}
+.lwp-row:first-child{border-top:0}
+.lwp-row dt{color:var(--lw-muted);font-weight:500}
+.lwp-row dd{color:var(--lw-text)}
+.lwp .lwp-anchor{display:flex;align-items:center;min-height:48px;margin-top:14px;font-size:15px;font-weight:600;color:var(--lw-accent-2)}
+
+/* ---------- BLOCO 3 · Aplicações ---------- */
+.lwp-apps{padding-bottom:40px !important}
+.lwp-card{position:relative;background:var(--lw-surface);border:1px solid var(--lw-line);border-radius:16px;padding:18px 18px 18px 64px;margin-bottom:12px}
+.lwp-card svg{position:absolute;left:18px;top:19px;width:30px;height:30px}
+.lwp-card h3{font-size:16px;line-height:1.35;font-weight:600;margin-bottom:6px}
+.lwp-card p{font-size:14px;line-height:1.55;color:var(--lw-muted)}
+
+/* ---------- BLOCO 4 · Formulário ---------- */
+.lwp-form{padding-bottom:28px !important;scroll-margin-top:12px}
+.lwp-form-box{border-radius:20px;padding:24px 20px;background:linear-gradient(var(--lw-surface),var(--lw-surface)) padding-box,linear-gradient(135deg,var(--lw-accent-2),var(--lw-accent),var(--lw-glow)) border-box;border:1.5px solid transparent}
+.lwp-form-box h2{margin-bottom:8px}
+.lwp-form-box > p{font-size:15px;color:var(--lw-muted);margin-bottom:20px}
+.lwp-slot{border:1px dashed #3a4166;border-radius:14px;padding:14px}
+.lwp-slot-tag{font-size:11px;font-weight:600;color:var(--lw-muted);margin-bottom:10px}
+.lwp-field{margin-bottom:12px}
+.lwp-field label{display:block;font-size:13px;font-weight:500;color:#d9dcea;margin-bottom:6px}
+.lwp-field input{width:100%;height:52px;border-radius:12px;border:1px solid #2c3352;background:#0a0c15;color:var(--lw-text);font-family:inherit;font-size:16px;padding:0 14px}
+.lwp-field input:focus{outline:2px solid var(--lw-accent-2);outline-offset:1px}
+.lwp-submit{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--lw-accent);color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}
+.lwp-micro{font-size:13px;color:var(--lw-muted);text-align:center;margin-top:12px}
+
+/* ---------- BLOCO 5 · Ações secundárias ---------- */
+.lwp-more{padding-bottom:36px !important}
+.lwp-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:14px;font-size:16px;font-weight:600;padding:12px 16px;text-align:center;line-height:1.3}
+.lwp-btn svg{width:22px;height:22px;flex:none}
+.lwp-btn-wa{background:var(--lw-whatsapp);color:#062b14 !important;margin-bottom:12px}
+.lwp-btn-line{border:1.5px solid #3a4166;color:var(--lw-text) !important}
+
+/* ---------- BLOCO 6 · Rodapé ---------- */
+.lwp-foot{padding-top:24px !important;padding-bottom:36px !important;border-top:1px solid var(--lw-line);text-align:center;font-size:13px;line-height:1.7;color:var(--lw-muted)}
+.lwp-foot img{height:22px;width:auto;margin:0 auto 10px;display:block}
+.lwp-foot a{color:var(--lw-accent-2)}
+</style>
+
+<div class="lwp">
+<div class="lwp-page">
+
+  <!-- =============================================================
+       BLOCO 1 · TOPO (vídeo + título)
+       >>> TROCAR: vídeo, eyebrow (se mudar), H1 e subtítulo
+       ============================================================= -->
+  <header class="lwp-bar">
+    <img src="https://email-editor-production.s3.amazonaws.com/images/24812/Logo%20LedWave%20%28fundos%20escuros%29%20%281%29.png" alt="LedWave">
+    <span>NRF 2027 · Booth 2723</span>
+  </header>
+
+  <section class="lwp-hero">
+    <div class="lwp-media">
+      <!-- VÍDEO REAL: apague o bloco "lwp-ph" abaixo e descomente esta linha,
+           trocando o endereço do .mp4 (vertical 9:16, 10–15 s, sem som).
+      <video src="COLE_AQUI_O_LINK_DO_VIDEO.mp4" poster="COLE_AQUI_A_IMAGEM_DE_CAPA.jpg" autoplay muted loop playsinline preload="auto"></video>
+      -->
+      <div class="lwp-ph" aria-hidden="true">
+        <span class="lwp-ph-tag">Video placeholder · 9:16 · 10–15 s loop</span>
+        <div class="lwp-can">
+          <div class="lwp-can-top"></div>
+          <div class="lwp-can-body"></div>
+          <div class="lwp-can-bot"></div>
+          <div class="lwp-can-shadow"></div>
+        </div>
+      </div>
+      <div class="lwp-shade"></div>
+      <div class="lwp-hero-text">
+        <p class="lwp-eyebrow">LedWave at NRF 2027 · Booth 2723</p>
+        <h1>The LED Can</h1>
+        <p class="lwp-sub">A can-shaped LED display that holds the drinks and plays the ad. People stop, look, and grab one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       BLOCO 2 · SPECS
+       >>> TROCAR: as linhas da tabela (rótulo em <dt>, valor em <dd>).
+       Pode ter mais ou menos linhas; o layout se ajusta.
+       ============================================================= -->
+  <section class="lwp-specs">
+    <h2>What you need to know</h2>
+    <dl class="lwp-table">
+      <div class="lwp-row"><dt>Format</dt><dd>Can-shaped LED display with storage inside for drinks</dd></div>
+      <div class="lwp-row"><dt>Size</dt><dd><span class="lwp-todo">[TO CONFIRM]</span>height x diameter</dd></div>
+      <div class="lwp-row"><dt>Display</dt><dd><span class="lwp-todo">[TO CONFIRM]</span>pixel pitch and resolution</dd></div>
+      <div class="lwp-row"><dt>Content</dt><dd><span class="lwp-todo">[TO CONFIRM]</span>how content is loaded</dd></div>
+      <div class="lwp-row"><dt>Power</dt><dd><span class="lwp-todo">[TO CONFIRM]</span>voltage and consumption</dd></div>
+    </dl>
+    <a class="lwp-anchor" href="#lwp-form">Want the full spec sheet? It's one form away →</a>
+  </section>
+
+  <!-- =============================================================
+       BLOCO 3 · APLICAÇÕES (sempre 3 cards)
+       >>> TROCAR: título dos cards e texto. Os ícones são genéricos
+       (marca, loja, evento) e servem para os 6 produtos.
+       ============================================================= -->
+  <section class="lwp-apps">
+    <h2>Where the LED Can pays off</h2>
+
+    <article class="lwp-card">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#17d1fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4h10M12 4v5l-3 5v14h14V14l-3-5V4"/><path d="M9 18h14"/></svg>
+      <h3>Beverage brands at the point of sale</h3>
+      <p>A cooler that runs your campaign on the outside. The brand shows up where the purchase happens, not three aisles away.</p>
+    </article>
+
+    <article class="lwp-card">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#7d8cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l2-6h18l2 6M5 12h22v2a3 3 0 0 1-5.5 1.6A3 3 0 0 1 16 15.6a3 3 0 0 1-5.5 0A3 3 0 0 1 5 14z"/><path d="M7 17v10h18V17M13 27v-6h6v6"/></svg>
+      <h3>Retail media in the store</h3>
+      <p>The retailer sells screen time on the can to the brands on its shelves. Same object, new revenue line.</p>
+    </article>
+
+    <article class="lwp-card">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#c43dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l3.5 7 7.5 1.1-5.5 5.3 1.3 7.6L16 21.4 9.2 25l1.3-7.6L5 12.1 12.5 11z"/></svg>
+      <h3>Events and brand activations</h3>
+      <p>Drinks inside, video outside. It becomes the meeting point of the booth, and the content changes for each sponsor or each day.</p>
+    </article>
+  </section>
+
+  <!-- =============================================================
+       BLOCO 4 · FORMULÁRIO (ação principal)
+       >>> TROCAR: o nome do produto no título.
+       O formulário de verdade é o do RD: este quadro tracejado é só
+       o espaço dele. No editor do RD, quebre este código em dois blocos
+       HTML (antes e depois do formulário) e coloque o formulário do RD
+       no meio, com os campos: First name, Work email, Company.
+       Botão do RD: "Send me the spec sheet".
+       ============================================================= -->
+  <section class="lwp-form" id="lwp-form">
+    <div class="lwp-form-box">
+      <h2>Get the full LED Can spec sheet</h2>
+      <p>Leave your details and we'll email it to you right away. You'll also get our booth contact in the US.</p>
+
+      <div class="lwp-slot">
+        <p class="lwp-slot-tag">RD Station form goes here</p>
+        <form onsubmit="return false">
+          <div class="lwp-field"><label for="lwp-first">First name</label><input id="lwp-first" type="text" autocomplete="given-name"></div>
+          <div class="lwp-field"><label for="lwp-email">Work email</label><input id="lwp-email" type="email" autocomplete="email"></div>
+          <div class="lwp-field"><label for="lwp-company">Company</label><input id="lwp-company" type="text" autocomplete="organization"></div>
+          <button class="lwp-submit" type="submit">Send me the spec sheet</button>
+        </form>
+      </div>
+      <p class="lwp-micro">No spam. Just the specs and a way to reach us.</p>
+    </div>
+  </section>
+
+  <!-- =============================================================
+       BLOCO 5 · AÇÕES SECUNDÁRIAS
+       >>> TROCAR: no link do WhatsApp, o nome do produto na mensagem
+       (…saw%20the%20LED%20Can%20at…). Link da call: trocar
+       LINK_DA_AGENDA_A_DEFINIR quando tiver.
+       ============================================================= -->
+  <section class="lwp-more">
+    <a class="lwp-btn lwp-btn-wa" href="https://wa.me/13214296212?text=Hi%21%20I%20saw%20the%20LED%20Can%20at%20the%20LedWave%20booth%20at%20NRF%202027%20and%20I%27d%20like%20more%20info." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg>
+      Chat with our US team on WhatsApp
+    </a>
+    <a class="lwp-btn lwp-btn-line" href="LINK_DA_AGENDA_A_DEFINIR" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      Book a 20-minute call
+    </a>
+  </section>
+
+  <!-- =============================================================
+       BLOCO 6 · RODAPÉ (igual nas 6 páginas)
+       ============================================================= -->
+  <footer class="lwp-foot">
+    <img src="https://email-editor-production.s3.amazonaws.com/images/24812/Logo%20LedWave%20%28fundos%20escuros%29%20%281%29.png" alt="LedWave">
+    <p>LedWave · LED displays for retail, brands and events.</p>
+    <p>Orlando · Los Angeles · São Paulo · <a href="https://www.ledwave.com.br" target="_blank" rel="noopener">ledwave.com.br</a></p>
+  </footer>
+
+</div>
+</div>
