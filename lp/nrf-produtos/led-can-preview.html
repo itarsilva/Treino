@@ -9,6 +9,13 @@
   Modelo para: LED Can, Totem Fix, Totem with Wheels, Rolling Floor,
   LED Easel e E-Cube. Para outro produto, troque só o que está
   marcado com  >>> TROCAR  nos comentários abaixo.
+
+  FORMULÁRIO: já envia direto para o RD (página fica num bloco HTML só).
+  ANTES DE PUBLICAR, troque SEU_TOKEN_PUBLICO_RD pelo token público da
+  conta (RD Station Marketing > Conta > Integrações > Tokens de API).
+  Identificador da conversão desta página: nrf-2027-ficha-led-can
+  Campos enviados: name, email, company
+  Teste com um e-mail seu antes da feira.
   =====================================================================
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,13 +100,17 @@
 .lwp-form-box{border-radius:20px;padding:24px 20px;background:linear-gradient(var(--lw-surface),var(--lw-surface)) padding-box,linear-gradient(135deg,var(--lw-accent-2),var(--lw-accent),var(--lw-glow)) border-box;border:1.5px solid transparent}
 .lwp-form-box h2{margin-bottom:8px}
 .lwp-form-box > p{font-size:15px;color:var(--lw-muted);margin-bottom:20px}
-.lwp-slot{border:1px dashed #3a4166;border-radius:14px;padding:14px}
-.lwp-slot-tag{font-size:11px;font-weight:600;color:var(--lw-muted);margin-bottom:10px}
 .lwp-field{margin-bottom:12px}
 .lwp-field label{display:block;font-size:13px;font-weight:500;color:#d9dcea;margin-bottom:6px}
 .lwp-field input{width:100%;height:52px;border-radius:12px;border:1px solid #2c3352;background:#0a0c15;color:var(--lw-text);font-family:inherit;font-size:16px;padding:0 14px}
 .lwp-field input:focus{outline:2px solid var(--lw-accent-2);outline-offset:1px}
 .lwp-submit{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--lw-accent);color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px}
+.lwp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lwp-submit:disabled{opacity:.6;cursor:wait}
+.lwp-msg{font-size:14px;line-height:1.45;margin-top:12px;text-align:center}
+.lwp-msg:empty{display:none}
+.lwp-msg.ok{color:#5ee3a1}.lwp-msg.err{color:#ff8a8a}
+.lwp-field input[aria-invalid="true"]{border-color:#ff6b6b}
 .lwp-micro{font-size:13px;color:var(--lw-muted);text-align:center;margin-top:12px}
 
 /* ---------- BLOCO 5 · Ações secundárias ---------- */
@@ -196,28 +207,24 @@
   </section>
 
   <!-- =============================================================
-       BLOCO 4 · FORMULÁRIO (ação principal)
-       >>> TROCAR: o nome do produto no título.
-       O formulário de verdade é o do RD: este quadro tracejado é só
-       o espaço dele. No editor do RD, quebre este código em dois blocos
-       HTML (antes e depois do formulário) e coloque o formulário do RD
-       no meio, com os campos: First name, Work email, Company.
-       Botão do RD: "Send me the spec sheet".
+       BLOCO 4 · FORMULÁRIO (ação principal) · envia direto para o RD
+       >>> TROCAR: o nome do produto no título e o IDENTIFICADOR no
+       script do fim da página (ex.: nrf-2027-ficha-totem-fix).
        ============================================================= -->
   <section class="lwp-form" id="lwp-form">
     <div class="lwp-form-box">
       <h2>Get the full LED Can spec sheet</h2>
       <p>Leave your details and we'll email it to you right away. You'll also get our booth contact in the US.</p>
 
-      <div class="lwp-slot">
-        <p class="lwp-slot-tag">RD Station form goes here</p>
-        <form onsubmit="return false">
-          <div class="lwp-field"><label for="lwp-first">First name</label><input id="lwp-first" type="text" autocomplete="given-name"></div>
-          <div class="lwp-field"><label for="lwp-email">Work email</label><input id="lwp-email" type="email" autocomplete="email"></div>
-          <div class="lwp-field"><label for="lwp-company">Company</label><input id="lwp-company" type="text" autocomplete="organization"></div>
-          <button class="lwp-submit" type="submit">Send me the spec sheet</button>
-        </form>
-      </div>
+      <form id="lwp-rd" novalidate>
+        <div class="lwp-field"><label for="lwp-first">First name</label><input id="lwp-first" name="name" type="text" autocomplete="given-name" required></div>
+        <div class="lwp-field"><label for="lwp-email">Work email</label><input id="lwp-email" name="email" type="email" inputmode="email" autocomplete="email" required></div>
+        <div class="lwp-field"><label for="lwp-company">Company</label><input id="lwp-company" name="company" type="text" autocomplete="organization" required></div>
+        <!-- campo anti-robô: fica escondido, pessoas não preenchem -->
+        <div class="lwp-hp" aria-hidden="true"><label for="lwp-site">Website</label><input id="lwp-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="lwp-submit" type="submit">Send me the spec sheet</button>
+        <p class="lwp-msg" id="lwp-msg" role="status" aria-live="polite"></p>
+      </form>
       <p class="lwp-micro">No spam. Just the specs and a way to reach us.</p>
     </div>
   </section>
@@ -250,3 +257,40 @@
 
 </div>
 </div>
+
+<!-- =============================================================
+     ENVIO PARA O RD STATION
+     >>> TROCAR: IDENTIFICADOR (um por produto). TOKEN é o mesmo nas 6.
+     ============================================================= -->
+<script>
+(function(){
+  var TOKEN='SEU_TOKEN_PUBLICO_RD';
+  var IDENTIFICADOR='nrf-2027-ficha-led-can';
+  var form=document.getElementById('lwp-rd'), msg=document.getElementById('lwp-msg');
+  if(!form) return;
+  function say(t,c){ msg.className='lwp-msg '+c; msg.textContent=t; }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=form.elements, bad=null;
+    [f.name,f.email,f.company].forEach(function(i){ i.removeAttribute('aria-invalid'); });
+    if(!f.name.value.trim()) bad=f.name;
+    else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())) bad=f.email;
+    else if(!f.company.value.trim()) bad=f.company;
+    if(bad){ bad.setAttribute('aria-invalid','true'); bad.focus(); say('Please fill in your first name, work email and company.','err'); return; }
+    if(f.website.value){ return; } /* robô */
+    var btn=form.querySelector('button'); btn.disabled=true; say('Sending…','');
+    var dados=[
+      {name:'email',value:f.email.value.trim()},
+      {name:'name',value:f.name.value.trim()},
+      {name:'company',value:f.company.value.trim()},
+      {name:'identificador',value:IDENTIFICADOR},
+      {name:'token_rdstation',value:TOKEN}
+    ];
+    if(typeof RdIntegration==='undefined'){ say('Sending is off in this preview. On the RD page the lead goes straight to RD Station.','err'); btn.disabled=false; return; }
+    try{
+      RdIntegration.post(dados,function(){ say('Thanks! The spec sheet is on its way to your inbox.','ok'); form.reset(); btn.disabled=false; });
+    }catch(err){ say('Something went wrong. Please try again or message us on WhatsApp.','err'); btn.disabled=false; }
+  });
+})();
+</script>
+<script src="https://d335luupugsy2.cloudfront.net/js/integration/stable/rd-js-integration.min.js"></script>
